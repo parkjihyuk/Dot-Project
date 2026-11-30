@@ -12,6 +12,8 @@ namespace Game.Player
         private const float GroundedVelocityLimit = 0.15f;
 
         [SerializeField] private PlayerMovementConfig config;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private bool defaultFacingRight = true;
 
         private Rigidbody2D body;
         private PlayerInputReader input;
@@ -29,6 +31,9 @@ namespace Game.Player
             input = GetComponent<PlayerInputReader>();
             groundChecker = GetComponent<GroundChecker>();
 
+            if (spriteRenderer == null)
+                spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
             if (config == null)
             {
                 Debug.LogError("PlayerMotor: PlayerMovementConfig가 지정되지 않았습니다.", this);
@@ -44,6 +49,7 @@ namespace Game.Player
             }
 
             ConfigureBody();
+            ApplyFacingVisual();
         }
 
         private void OnDestroy()
@@ -134,6 +140,17 @@ namespace Game.Player
                 FacingDirection = 1;
             else if (input.MoveX < -InputDeadZone)
                 FacingDirection = -1;
+
+            ApplyFacingVisual();
+        }
+
+        private void ApplyFacingVisual()
+        {
+            if (spriteRenderer == null)
+                return;
+
+            bool faceRight = FacingDirection > 0;
+            spriteRenderer.flipX = defaultFacingRight ? !faceRight : faceRight;
         }
     }
 }
