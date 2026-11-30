@@ -9,14 +9,16 @@ namespace Game.Player
     public sealed class PlayerMotor : MonoBehaviour
     {
         private const float InputDeadZone = 0.01f;
-        private const float GroundedVelocityLimit = 0.1f;
+        private const float GroundedVelocityLimit = 0.15f;
 
         [SerializeField] private PlayerMovementConfig config;
 
         private Rigidbody2D body;
         private PlayerInputReader input;
         private GroundChecker groundChecker;
+        private PhysicsMaterial2D noFrictionMaterial;
         private float lastGroundedTime = float.NegativeInfinity;
+        private float lastJumpTime = float.NegativeInfinity;
 
         public int FacingDirection { get; private set; } = 1;
         public Vector2 Velocity => body != null ? body.linearVelocity : Vector2.zero;
@@ -44,19 +46,29 @@ namespace Game.Player
             ConfigureBody();
         }
 
-        // 중력은 코드로 직접 계산하고, 마찰을 없애고 Discrete 충돌 감지를 써서 타일 이음새에 걸리는 것을 줄인다.
+        private void OnDestroy()
+        {
+            if (noFrictionMaterial != null)
+            {
+                Destroy(noFrictionMaterial);
+                noFrictionMaterial = null;
+            }
+        }
+
         private void ConfigureBody()
         {
             body.gravityScale = 0f;
             body.linearDamping = 0f;
             body.constraints |= RigidbodyConstraints2D.FreezeRotation;
-            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.interpolation = RigidbodyInterpolation2D.None;
             body.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
-            body.sharedMaterial = new PhysicsMaterial2D("PlayerNoFriction")
+
+            noFrictionMaterial = new PhysicsMaterial2D("PlayerNoFriction")
             {
                 friction = 0f,
                 bounciness = 0f
             };
+            body.sharedMaterial = noFrictionMaterial;
         }
 
         private void FixedUpdate()
@@ -104,13 +116,15 @@ namespace Game.Player
         private float ApplyJump(float currentVelocity)
         {
             bool hasBufferedJump = Time.time - input.LastJumpPressTime <= config.JumpBufferTime;
-            bool canJump = Time.time - lastGroundedTime <= config.CoyoteTime;
+            bool canCoyoteJump = Time.time - lastGroundedTime <= config.CoyoteTime;
+            bool cooldownReady = Time.time - lastJumpTime >= config.JumpCooldown;
 
-            if (!hasBufferedJump || !canJump)
+            if (!hasBufferedJump || !canCoyoteJump || !cooldownReady)
                 return currentVelocity;
 
             input.ConsumeJump();
             lastGroundedTime = float.NegativeInfinity;
+            lastJumpTime = Time.time;
             return config.JumpVelocity;
         }
 

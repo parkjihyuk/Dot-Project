@@ -3,13 +3,13 @@ using UnityEngine;
 namespace Game.Cameras
 {
     /// <summary>
-    /// LateUpdate에서 대상을 부드럽게 추적하며 픽셀 정렬은 Pixel Perfect Camera에 맡긴다.
+    /// LateUpdate에서 대상을 추적하며 픽셀 정렬은 Pixel Perfect Camera에 맡긴다.
     /// </summary>
     public sealed class CameraFollow2D : MonoBehaviour
     {
         [SerializeField] private Transform target;
-        [SerializeField] private Vector2 offset = new Vector2(0f, 1f);
-        [SerializeField, Min(0f)] private float smoothTime = 0.12f;
+        [SerializeField] private Vector2 offset = new Vector2(0f, 0f);
+        [SerializeField, Min(0f)] private float smoothTime = 0f;
 
         private Vector3 smoothedPosition;
         private Vector3 velocity;
@@ -29,13 +29,16 @@ namespace Game.Cameras
 
         private void LateUpdate()
         {
+            if (target == null)
+                return;
+
             Vector3 goal = GetGoalPosition();
 
             if (smoothTime <= 0f)
             {
                 smoothedPosition = goal;
-                transform.position = goal;
                 velocity = Vector3.zero;
+                transform.position = goal;
                 return;
             }
 
