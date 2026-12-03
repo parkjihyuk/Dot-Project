@@ -20,9 +20,7 @@ namespace Game.Player
         {
             moveAction = new InputAction("Move", InputActionType.Value);
 
-            moveAction.AddCompositeBinding("1DAxis")
-                .With("Negative", "<Keyboard>/a")
-                .With("Positive", "<Keyboard>/d");
+        
 
             moveAction.AddCompositeBinding("1DAxis")
                 .With("Negative", "<Keyboard>/leftArrow")
