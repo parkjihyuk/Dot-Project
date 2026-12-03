@@ -1,0 +1,5 @@
+Arrival Point : 맵 트리거로 이동시 스폰 위치 지정, 꼭 scene trigger 보다 앞에 있어야함, 청록색 원모양, 도착 전 위치했던 맵 입력
+
+SceneTrigger : 맵 이동 씬 트리거, Target Scene 에 도착할 씬 , Arrival Id에 현재 위치 씬 입력
+
+Arrival Point / SceneTrigger 나란히 맵 이동 지점에 설치해서 사용

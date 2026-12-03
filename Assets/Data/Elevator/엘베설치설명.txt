@@ -1,0 +1,3 @@
+맵 추가시:
+FloorDatabase에 맵 추가, File- build profiles- scene 추가에 추가한 scene 드래그앤 드롭
+해당 scene에 설치된 엘레베이터 프리팹에서 Elevator Station 컴포넌트에 Floor Id를 FloorDatabase 에 적은 이름이랑 똑같이 적어야함
