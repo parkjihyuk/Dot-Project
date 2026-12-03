@@ -1498,6 +1498,7 @@ GameObject:
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
   - component: {fileID: 519420034}
+  - component: {fileID: 519420035}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1662,6 +1663,19 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
+--- !u!114 &519420035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f4002a471a224459239632a51bffba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Cameras.CameraBounds2D
+  bounds: {fileID: 1769370069}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1910,6 +1924,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9d5454d43f1c75849b13e345e7fbbf00, type: 3}
+--- !u!61 &1769370069 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7667155631603374194, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+  m_PrefabInstance: {fileID: 1980914171500695672}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1791306326
 GameObject:
   m_ObjectHideFlags: 0
@@ -2062,6 +2081,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd96632e8e204644b9e2cecae85edbae, type: 3}
+--- !u!1001 &1980914171500695672
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.30589
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.22488
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269185576261428070, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715521557241701574, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
+      propertyPath: m_Name
+      value: CameraBounds
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 73e25ef74684ad848a37333c610302c8, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2074,3 +2150,4 @@ SceneRoots:
   - {fileID: 1898646237}
   - {fileID: 247426401}
   - {fileID: 1609514615}
+  - {fileID: 1980914171500695672}
